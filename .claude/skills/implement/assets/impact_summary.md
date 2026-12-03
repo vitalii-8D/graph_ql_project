@@ -4,12 +4,12 @@ version: 1.0.0
 updated: <YYYY-MM-DD>
 inputs:
   - <design.md@x.y.z | path/to/NNN_dfa_<feature>.md@sha256:<12 chars>>
-  - feature/<name>@<short-sha>
+  - feature/<name> (base <base>@<short-sha>; <uncommitted | task commit>)
 ---
 
 # <Name> — impact summary
 
-Planned impact = the DFA's *Impact summary* (or `design.md`); this file is the **actual** impact. Built from the final diff `<base>...feature/<name>` (<n> files, +<a>/−<d>).
+Planned impact = the DFA's *Impact summary* (or `design.md`); this file is the **actual** impact. Built from the final diff against `<base>` (tracked changes plus new files; <n> files, +<a>/−<d>).
 
 ## Impacted modules
 
@@ -29,6 +29,8 @@ Planned impact = the DFA's *Impact summary* (or `design.md`); this file is the *
 |---|---|---|
 | | | |
 
+Search index / cache / seeder changes: none | <what changed, reindex needed?>
+
 ## Configuration
 
 | Env var | Required | Notes |
@@ -40,10 +42,13 @@ none | <list, with what a consumer must do>
 
 ## What to regress manually
 
-No automated tests were written for this task. Check these flows by hand:
+No new automated tests were written for this task. Existing tests: <PASS (n run) / failures fixed / not run — user declined / no test suite>. Check these flows by hand:
 
-1. <flow — how to trigger it (query/mutation/request), expected result>
-2. <failure path — expected error>
+1. <flow — how to trigger it (query / mutation / request / socket emit), expected result>
+2. <invalid input — expected validation error>
+3. <anonymous / wrong role / not the owner — expected 401 / 403>
+4. <missing record / dependency down — expected error or degraded behaviour>
+5. <other callers of a touched shared service — still work>
 
 ## Deviations from design
 

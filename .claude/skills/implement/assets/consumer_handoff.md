@@ -1,15 +1,15 @@
 ---
-title: <name> — client handoff
+title: <name> — consumer handoff
 version: 1.0.0
 updated: <YYYY-MM-DD>
 inputs:
   - <design.md@x.y.z | path/to/NNN_dfa_<feature>.md@sha256:<12 chars>>
-  - feature/<name>@<short-sha>
+  - feature/<name> (base <base>@<short-sha>; <uncommitted | task commit>)
 ---
 
-# <Name> — client handoff
+# <Name> — consumer handoff
 
-For whoever consumes this change (frontend, another service, library user).
+For whoever consumes this change (frontend, another service, library user). It describes the contract as built, from the final code. If nothing consumer-facing changed, replace everything below with: `No consumer-facing contract changes in this task.`
 
 <One paragraph: what the consumer can now do and what it must build.>
 

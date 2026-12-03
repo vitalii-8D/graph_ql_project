@@ -20,11 +20,14 @@
 1. **Non-functional requirements**
 1. **Sequence Diagram**
 1. **Actions**
+1. **Best practices applied / overridden**
 1. **C4 Diagrams**
 1. **Database structure**
 1. **API documentation**
-1. **Test coverage requirements**
+1. **Verification scenarios**
 1. **Impact summary**
+
+Write `n/a — <reason>` for a section that doesn't apply rather than deleting it, so the reader knows it was considered.
 
 Header of the produced file (before section 1):
 
@@ -53,12 +56,10 @@ Describe the possible blockers, risks, and challenges.
 
 Technical goals that are not described in business requirements. Possible topics:
 
-- Performance
-- Security
-- Scalability
-- Maintainability
-- Reliability
-- Usability
+- Performance: N+1 / fan-out, indexes, pagination, caching, payload size
+- Security: auth guards and roles on every new operation, ownership checks, input validation, secrets, rate limits
+- Scalability / reliability: idempotency, retries, transactions, behaviour when a dependency (DB, search, third party) is down
+- Maintainability / compatibility: backwards-compatible contract, migration reversibility
 
 No need to describe each of them — only what really makes sense in the scope of this feature.
 
@@ -92,13 +93,23 @@ What exact actions need to be done to achieve the Goal. Describe which code unit
 
 This description must be valid and understandable for a developer who is going to implement the feature (you don't know who).
 
-### 5. C4 diagrams
+### 5. Best practices applied / overridden
+
+The `nest-best-practices` rules (and `CLAUDE.md` house rules) that shape this design, and every override:
+
+| Rule (source) | How it shapes this design |
+|---|---|
+| e.g. validate every input with a DTO + `ValidationPipe` | `ConfirmOrderInput` carries class-validator decorators |
+
+**Overrides:** <generic rule → repo convention that wins, and why>
+
+### 6. C4 diagrams
 
 Describe containers and/or components using the [C4 model](https://c4model.com). Describe only the levels that make sense for the feature. If there are no architectural changes — no diagrams required.
 
 Prefer text-based diagrams (Mermaid C4 or PlantUML) kept in the same directory as the DFA (`.mmd` / `.puml`); embed or link them here.
 
-### 6. Database structure
+### 7. Database structure
 
 Describe the database structure changes. Prefer [DBML syntax](https://dbml.dbdiagram.io/home). Avoid "drawing" as much as possible; use text format instead. If possible, describe the required changes exactly in the project's ORM / migration syntax (TypeORM, Prisma, Sequelize, Knex, …). Example:
 
@@ -139,7 +150,7 @@ For minor changes, you can also use a simple list:
 
 Mention data backfills, indexes, and migration order/reversibility where they matter.
 
-### 7. API documentation
+### 8. API documentation
 
 Describe API changes in the project's API style: REST routes, GraphQL operations and types, WebSocket events, or exported function / component signatures. Include request and response shapes. Use the following structure:
 
@@ -156,11 +167,18 @@ Describe API changes in the project's API style: REST routes, GraphQL operations
 
 - remove `DELETE /api/posts/:id`
 
-### 8. Test coverage requirements
+### 9. Verification scenarios
 
-Describe the scenarios worth testing (happy path, validation errors, authorization, edge cases) and at which level (unit, integration, e2e) in the project's test runner (Jest, Vitest, …). Default requirement: do not reduce existing test coverage.
+How to prove the feature works: manual scenarios (a query / request / emit and the expected result) plus which existing automated tests cover the touched code. New tests are planned only if the user asks for them; then name the level (unit, integration, e2e) and the project's runner.
 
-### 9. Impact summary
+| # | Scenario | Steps | Expected |
+|---|---|---|---|
+| V1 | Happy path | … | … |
+| V2 | Validation error | invalid input | 400 / validation error shape |
+| V3 | Unauthenticated / wrong role / not the owner | … | 401 / 403 |
+| V4 | Missing record / dependency down | … | 404 / degraded behaviour |
+
+### 10. Impact summary
 
 **Which modules are impacted by this change.** One row per impacted module. Name modules exactly — "various services updated" is unusable.
 
@@ -175,4 +193,4 @@ Include modules you only **touch** (like `PaymentsService` above), not just the 
 
 ---
 
-_P.S. if the feature description requires additional sections, feel free to add them. For example, a **0. Glossary** section to describe terms used in the feature description, or a **10. Additional information** section for anything not covered above._
+_P.S. if the feature description requires additional sections, feel free to add them. For example, a **0. Glossary** section to describe terms used in the feature description, or a **11. Additional information** section for anything not covered above._
