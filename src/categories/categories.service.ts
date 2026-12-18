@@ -21,11 +21,11 @@ export class CategoriesService extends RelationAwareService<CategoryEntity> {
     return this.categoriesRepository;
   }
 
-  async findAll(
-    relations: string[] = [],
-    limit = DEFAULT_CATEGORIES_PER_PAGE,
-    offset = 0,
-  ): Promise<CategoryEntity[]> {
-    return await this.categoriesRepository.find({ relations, take: Math.min(limit, MAX_CATEGORIES_PER_PAGE), skip: offset });
+  async findAll(relations: string[] = [], limit = DEFAULT_CATEGORIES_PER_PAGE, offset = 0): Promise<CategoryEntity[]> {
+    return await this.categoriesRepository.find({
+      relations,
+      take: Math.min(limit, MAX_CATEGORIES_PER_PAGE),
+      skip: offset,
+    });
   }
 }

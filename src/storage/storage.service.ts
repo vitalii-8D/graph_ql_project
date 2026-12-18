@@ -33,10 +33,19 @@ export class StorageService {
     return `https://${this.bucket}.s3.${this.region}.amazonaws.com/${key}`;
   }
 
-  async generateUploadUrl(key: string, contentType: string): Promise<string> {
-    const command = new PutObjectCommand({ Bucket: this.bucket, Key: key, ContentType: contentType });
+  async generateUploadUrl(key: string, contentType: string, sizeBytes?: number): Promise<string> {
+    const command = new PutObjectCommand({
+      Bucket: this.bucket,
+      Key: key,
+      ContentType: contentType,
+      ...(sizeBytes !== undefined && { ContentLength: sizeBytes }),
+    });
 
-    return getSignedUrl(this.client, command, { expiresIn: this.expiresIn });
+    // content-type is signed too, so the PUT must send exactly the presigned contentType.
+    return getSignedUrl(this.client, command, {
+      expiresIn: this.expiresIn,
+      signableHeaders: new Set(['content-type']),
+    });
   }
 
   async deleteObject(key: string): Promise<void> {

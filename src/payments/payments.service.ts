@@ -165,7 +165,11 @@ export class PaymentsService extends RelationAwareService<PaymentTransactionEnti
 
       const postId = transaction.postId;
       await this.dataSource.transaction(async (manager) => {
-        await manager.update(PaymentTransactionEntity, { id: transaction.id }, { status: PaymentTransactionStatus.SUCCEEDED });
+        await manager.update(
+          PaymentTransactionEntity,
+          { id: transaction.id },
+          { status: PaymentTransactionStatus.SUCCEEDED },
+        );
         await manager.update(
           PostEntity,
           { id: postId },

@@ -1,7 +1,8 @@
 import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsInt, IsNotEmpty, IsString, IsUrl, Max, MaxLength, Min } from 'class-validator';
 
-import { MAX_CHAT_ATTACHMENT_SIZE_BYTES } from '../../storage/constants/common';
+import { MAX_SIZE_BYTES_BY_PURPOSE } from '../../storage/constants/common';
+import { UploadPurpose } from '../../storage/enums/common';
 
 @InputType()
 export class ChatAttachmentInput {
@@ -28,6 +29,6 @@ export class ChatAttachmentInput {
   @Field(() => Int)
   @IsInt()
   @Min(1)
-  @Max(MAX_CHAT_ATTACHMENT_SIZE_BYTES)
+  @Max(MAX_SIZE_BYTES_BY_PURPOSE[UploadPurpose.CHAT_ATTACHMENT])
   sizeBytes: number;
 }

@@ -6,7 +6,8 @@ import { createLogger } from '../utils/logger';
 import { UserAvatarEntity } from './entities/user-avatar.entity';
 import { UserAvatarInput } from './dto/user-avatar.input';
 import { StorageService } from '../storage/storage.service';
-import { MAX_UPLOAD_SIZE_BYTES } from '../storage/constants/common';
+import { MAX_SIZE_BYTES_BY_PURPOSE } from '../storage/constants/common';
+import { UploadPurpose } from '../storage/enums/common';
 
 @Injectable()
 export class UserAvatarsService {
@@ -23,7 +24,11 @@ export class UserAvatarsService {
   }
 
   async upsertForUser(userId: number, input: UserAvatarInput): Promise<UserAvatarEntity> {
-    await this.storageService.verifyUploadedObject(input.key, input.mimeType, MAX_UPLOAD_SIZE_BYTES);
+    await this.storageService.verifyUploadedObject(
+      input.key,
+      input.mimeType,
+      MAX_SIZE_BYTES_BY_PURPOSE[UploadPurpose.USER_AVATAR],
+    );
 
     const existing = await this.findByUserId(userId);
     const url = this.storageService.buildPublicUrl(input.key);

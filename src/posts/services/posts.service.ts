@@ -54,7 +54,11 @@ export class PostsService extends RelationAwareService<PostEntity> {
     return this.postsRepository;
   }
 
-  async create(createPostInput: CreatePostInput, user: AuthenticatedUser, relations: string[] = []): Promise<PostEntity> {
+  async create(
+    createPostInput: CreatePostInput,
+    user: AuthenticatedUser,
+    relations: string[] = [],
+  ): Promise<PostEntity> {
     const { categoryIds, metadata, image, ...postData } = createPostInput;
 
     const author = await this.usersRepository.findOne({ where: { id: user.id } });
@@ -135,7 +139,11 @@ export class PostsService extends RelationAwareService<PostEntity> {
     return post;
   }
 
-  async update(updatePostInput: UpdatePostInput, user: AuthenticatedUser, relations: string[] = []): Promise<PostEntity> {
+  async update(
+    updatePostInput: UpdatePostInput,
+    user: AuthenticatedUser,
+    relations: string[] = [],
+  ): Promise<PostEntity> {
     const { id, categoryIds, metadata, image, ...updateData } = updatePostInput;
     const post = await this.findOne(id);
 

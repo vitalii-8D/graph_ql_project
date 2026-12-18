@@ -216,6 +216,7 @@ input GenerateUploadUrlInput {
   contentType: String!
   fileName: String!
   purpose: UploadPurpose!
+  sizeBytes: Int
 }
 
 type GeoCluster {

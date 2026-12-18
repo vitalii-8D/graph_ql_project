@@ -62,11 +62,7 @@ describe('OpenGraphService', () => {
       const otherUser = makeUser({ id: 99 });
 
       await expect(
-        service.createForPost(
-          1,
-          { title: 't', description: 'd', type: OgType.ARTICLE, locale: 'en_US' },
-          otherUser,
-        ),
+        service.createForPost(1, { title: 't', description: 'd', type: OgType.ARTICLE, locale: 'en_US' }, otherUser),
       ).rejects.toThrow(ForbiddenException);
     });
 
@@ -79,7 +75,7 @@ describe('OpenGraphService', () => {
       ).resolves.toBeDefined();
     });
 
-    it('allows an admin acting on someone else\'s post', async () => {
+    it("allows an admin acting on someone else's post", async () => {
       postRepository.findOne!.mockResolvedValue(makePost({ authorId: 10 }));
       const admin = makeUser({ id: 1, role: UserRole.ADMIN });
 
@@ -137,8 +133,8 @@ describe('OpenGraphService', () => {
 
   describe('upsertForPost', () => {
     it('updates existing metadata without requiring title/description', async () => {
-      openGraphRepository.findOne!
-        .mockResolvedValueOnce({ id: 5, post: makePost() }) // upsertForPost's existing-row lookup
+      openGraphRepository
+        .findOne!.mockResolvedValueOnce({ id: 5, post: makePost() }) // upsertForPost's existing-row lookup
         .mockResolvedValueOnce({ id: 5, post: makePost() }); // update()'s own lookup
 
       await expect(service.upsertForPost(1, { title: undefined, description: undefined })).resolves.toBeDefined();
@@ -163,15 +159,13 @@ describe('OpenGraphService', () => {
   });
 
   describe('update / remove ownership', () => {
-    it('rejects updating another user\'s OpenGraph metadata', async () => {
+    it("rejects updating another user's OpenGraph metadata", async () => {
       openGraphRepository.findOne!.mockResolvedValue({ id: 1, post: makePost({ authorId: 10 }) });
 
-      await expect(
-        service.update({ id: 1, title: 'x' }, makeUser({ id: 99 })),
-      ).rejects.toThrow(ForbiddenException);
+      await expect(service.update({ id: 1, title: 'x' }, makeUser({ id: 99 }))).rejects.toThrow(ForbiddenException);
     });
 
-    it('rejects removing another user\'s OpenGraph metadata', async () => {
+    it("rejects removing another user's OpenGraph metadata", async () => {
       openGraphRepository.findOne!.mockResolvedValue({ id: 1, post: makePost({ authorId: 10 }) });
 
       await expect(service.remove(1, makeUser({ id: 99 }))).rejects.toThrow(ForbiddenException);

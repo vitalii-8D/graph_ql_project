@@ -6,7 +6,8 @@ import { createLogger } from '../utils/logger';
 import { PostImageEntity } from './entities/post-image.entity';
 import { PostImageInput } from './dto/post-image.input';
 import { StorageService } from '../storage/storage.service';
-import { MAX_UPLOAD_SIZE_BYTES } from '../storage/constants/common';
+import { MAX_SIZE_BYTES_BY_PURPOSE } from '../storage/constants/common';
+import { UploadPurpose } from '../storage/enums/common';
 
 @Injectable()
 export class PostImagesService {
@@ -29,7 +30,11 @@ export class PostImagesService {
    * connection that can't see the uncommitted post row yet.
    */
   async upsertForPost(postId: number, input: PostImageInput, manager?: EntityManager): Promise<PostImageEntity> {
-    await this.storageService.verifyUploadedObject(input.key, input.mimeType, MAX_UPLOAD_SIZE_BYTES);
+    await this.storageService.verifyUploadedObject(
+      input.key,
+      input.mimeType,
+      MAX_SIZE_BYTES_BY_PURPOSE[UploadPurpose.POST_IMAGE],
+    );
 
     const repo = manager?.getRepository(PostImageEntity) ?? this.postImagesRepository;
     const existing = await repo.findOneBy({ postId });

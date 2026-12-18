@@ -34,7 +34,11 @@ export class PostsResolver {
     @CurrentUser() user: AuthenticatedUser,
     @Info() info: GraphQLResolveInfo,
   ): Promise<PostEntity> {
-    return this.postsService.create(createPostInput, user, getRequestedRelations(info, this.postsService.entityMetadata));
+    return this.postsService.create(
+      createPostInput,
+      user,
+      getRequestedRelations(info, this.postsService.entityMetadata),
+    );
   }
 
   @Query(() => [PostEntity], { name: 'posts' })

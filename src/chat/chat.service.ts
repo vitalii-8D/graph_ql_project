@@ -10,7 +10,8 @@ import { SendMessageInput } from './dto/send-message.input';
 import { UsersService } from '../users/services/users.service';
 import { UserEntity } from '../users/entities/user.entity';
 import { StorageService } from '../storage/storage.service';
-import { MAX_CHAT_ATTACHMENT_SIZE_BYTES } from '../storage/constants/common';
+import { MAX_SIZE_BYTES_BY_PURPOSE } from '../storage/constants/common';
+import { UploadPurpose } from '../storage/enums/common';
 
 @Injectable()
 export class ChatService {
@@ -134,7 +135,11 @@ export class ChatService {
     if (attachments?.length) {
       await Promise.all(
         attachments.map((attachment) =>
-          this.storageService.verifyUploadedObject(attachment.key, attachment.mimeType, MAX_CHAT_ATTACHMENT_SIZE_BYTES),
+          this.storageService.verifyUploadedObject(
+            attachment.key,
+            attachment.mimeType,
+            MAX_SIZE_BYTES_BY_PURPOSE[UploadPurpose.CHAT_ATTACHMENT],
+          ),
         ),
       );
     }

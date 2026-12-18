@@ -225,7 +225,9 @@ export class SocialSharingService {
     }
 
     // Twitter Card tags
-    tags.push(`<meta name="twitter:card" content="${this.escapeHtml(metadata.twitterCard ?? 'summary_large_image')}" />`);
+    tags.push(
+      `<meta name="twitter:card" content="${this.escapeHtml(metadata.twitterCard ?? 'summary_large_image')}" />`,
+    );
     tags.push(`<meta name="twitter:title" content="${this.escapeHtml(metadata.title)}" />`);
     tags.push(`<meta name="twitter:description" content="${this.escapeHtml(metadata.description)}" />`);
 

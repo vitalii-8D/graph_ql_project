@@ -1,5 +1,5 @@
-import { InputType, Field } from '@nestjs/graphql';
-import { IsEnum, IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { InputType, Field, Int } from '@nestjs/graphql';
+import { IsEnum, IsInt, IsNotEmpty, IsOptional, IsPositive, IsString, MaxLength } from 'class-validator';
 
 import { UploadPurpose } from '../enums/common';
 
@@ -20,4 +20,11 @@ export class GenerateUploadUrlInput {
   @IsString()
   @IsNotEmpty()
   contentType: string;
+
+  // When sent, checked against the per-purpose limit and the returned URL is bound to this exact length.
+  @Field(() => Int, { nullable: true })
+  @IsOptional()
+  @IsInt()
+  @IsPositive()
+  sizeBytes?: number;
 }
